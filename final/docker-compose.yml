@@ -1,0 +1,15 @@
+# База PostgreSQL для проекта. Запуск: docker compose up -d (из папки final/)
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: mountains
+      POSTGRES_PASSWORD: mountains
+      POSTGRES_DB: mountains
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

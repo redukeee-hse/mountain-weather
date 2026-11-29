@@ -1,0 +1,61 @@
+/* Общие стили страниц: контейнер, заголовок, подзаголовок. Используются на всех страницах. */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 640px;
+  margin: 0 0 24px;
+  color: var(--color-muted);
+}
+
+/* Шапка главной страницы с горами */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 16px 110px;
+  color: #f4f7ff;
+  background:
+    radial-gradient(1200px 400px at 75% -10%, rgb(255 214 170 / 35%), transparent 60%),
+    linear-gradient(180deg, var(--color-night) 0%, #3a4f8a 55%, #7d8fc4 100%);
+}
+
+.heroMountains {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 140px;
+}
+
+.heroFar {
+  fill: #5a6aa3;
+  opacity: 0.55;
+}
+
+.heroNear {
+  fill: var(--color-bg);
+}
+
+.heroContent {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heroContent .lead {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.afterHero {
+  margin-top: -80px;
+  position: relative;
+}

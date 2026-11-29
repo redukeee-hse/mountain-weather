@@ -1,0 +1,51 @@
+// Схема базы данных: три типа записей и связи между ними.
+//
+//   Range (горная система) 1 ──── * Mountain (вершина) * ──── 0..1 Climber (альпинист)
+//
+// У каждой вершины ровно одна горная система и, возможно, первовосходитель.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Горная система: Гималаи, Альпы, Кавказ…
+model Range {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique
+  description String     @default("")
+  mountains   Mountain[]
+}
+
+/// Альпинист — первым поднялся на одну или несколько вершин
+model Climber {
+  id        Int        @id @default(autoincrement())
+  name      String
+  country   String
+  birthYear Int
+  deathYear Int?
+  bio       String     @default("")
+  mountains Mountain[]
+}
+
+/// Вершина — основной тип записей
+model Mountain {
+  id              Int      @id @default(autoincrement())
+  name            String
+  country         String
+  elevation       Int // высота, м
+  lat             Float
+  lon             Float
+  description     String   @default("")
+  firstAscentYear Int?
+
+  rangeId Int
+  range   Range @relation(fields: [rangeId], references: [id])
+
+  climberId Int?
+  climber   Climber? @relation(fields: [climberId], references: [id])
+}
