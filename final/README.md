@@ -46,11 +46,18 @@ npm run dev
 
 # 4. Бэкофис → http://localhost:5173 (в новом терминале)
 cd final/admin
+cp .env.example .env  # VITE_API_URL по умолчанию: http://localhost:4000/api
 npm install
 npm run dev
 ```
 
 Посмотреть базу глазами: `npm run db:studio` в папке `server/`.
+
+## Бэкофис
+
+На вкладках «Вершины», «Горные системы» и «Альпинисты» можно просматривать, добавлять и редактировать записи.
+Страницы и формы находятся в `admin/src/components/`, запросы к API — в `admin/src/api.ts`.
+Серверные ошибки проверки отображаются под соответствующими полями.
 
 ## API
 
@@ -141,5 +148,12 @@ final/
     src/app/error.tsx              ошибка загрузки (API недоступен)
     src/app/not-found.tsx          404
     src/components/                шапка, карточка, фильтр, пустое состояние
-  admin/                           бэкофис (React + Vite)
+  admin/
+    .env.example                   адрес API для бэкофиса
+    src/App.tsx                    шапка и вкладки
+    src/api.ts                     запросы к API и обработка ошибок
+    src/types.ts                   типы данных API
+    src/components/                таблицы и формы для трёх типов записей
+    src/index.css                  общая тема публичного сайта и бэкофиса
+    src/Admin.module.css           стили бэкофиса
 ```
